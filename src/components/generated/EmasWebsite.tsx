@@ -87,12 +87,6 @@ const FAQS: FAQItem[] = [{
   answer: "Yes, we stay current with CRA guidelines on digital assets and assist clients in accurately reporting their cryptocurrency transactions and holdings."
 }];
 
-// SVG pattern data URI for hero/about background (replaces stock photography)
-// TODO: replace with real photography when available
-const BRAND_PATTERN_HERO = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%232A4A38'/%3E%3Cpath d='M0 40 L80 40 M40 0 L40 80' stroke='%231F3E2F' stroke-width='1' opacity='0.6'/%3E%3Cpath d='M0 0 L80 80 M80 0 L0 80' stroke='%23C2C785' stroke-width='0.5' opacity='0.12'/%3E%3Ccircle cx='40' cy='40' r='18' fill='none' stroke='%23C2C785' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E")`;
-
-const BRAND_PATTERN_ABOUT = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%231F3E2F'/%3E%3Crect x='0' y='0' width='30' height='30' fill='%232A4A38' opacity='0.5'/%3E%3Crect x='30' y='30' width='30' height='30' fill='%232A4A38' opacity='0.5'/%3E%3Cpath d='M0 60 L60 0' stroke='%23C2C785' stroke-width='0.6' opacity='0.15'/%3E%3C/svg%3E")`;
-
 // --- Sub-components ---
 
 const SectionTitle = ({
@@ -111,6 +105,7 @@ const SectionTitle = ({
       {children}
     </h2>
   </div>;
+
 const Button = ({
   children,
   variant = 'primary',
@@ -139,32 +134,22 @@ export const EmasWebsite = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
-  // Smooth scroll to top on page change
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentPage]);
+
   const renderHome = () => <>
       {/* Hero Section */}
       <section className="bg-[#1F3E2F] text-white pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden relative">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,107,82,0.15),transparent_50%)]" />
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-12">
-            <motion.div initial={{
-            opacity: 0,
-            x: -20
-          }} animate={{
-            opacity: 1,
-            x: 0
-          }} transition={{
-            duration: 0.6
-          }} className="w-full md:w-1/2">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="w-full md:w-1/2">
               <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                 Accounting clarity for individuals, families, and growing businesses.
               </h1>
-              <p className="text-slate-400 text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
+              {/* FIX 3: raised from text-slate-400 to text-[#D8DED2] for legibility on dark green */}
+              <p className="text-[#D8DED2] text-lg md:text-xl mb-10 max-w-lg leading-relaxed">
                 EMAS Management Accountants provides trusted tax, bookkeeping, compliance, and financial guidance built on precision, practical advice, and long-term client relationships in Vaughan.
               </p>
               <div className="flex flex-wrap gap-4">
@@ -172,24 +157,31 @@ export const EmasWebsite = () => {
                 <Button variant="outline" onClick={() => window.open('tel:905-555-0123')}>Call Now</Button>
               </div>
             </motion.div>
-            <motion.div initial={{
-            opacity: 0,
-            scale: 0.95
-          }} animate={{
-            opacity: 1,
-            scale: 1
-          }} transition={{
-            duration: 0.8,
-            delay: 0.2
-          }} className="w-full md:w-1/2">
-              <div className="relative aspect-video md:aspect-square bg-[#2A4A38] rounded-sm overflow-hidden border border-white/10 shadow-2xl">
-                {/* TODO: replace with real photography */}
-                <div className="absolute inset-0 opacity-100" style={{ backgroundImage: BRAND_PATTERN_HERO, backgroundSize: '80px 80px' }} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1F3E2F] via-transparent to-transparent" />
-                <div className="absolute bottom-8 left-8 right-8">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="w-full md:w-1/2">
+              {/* FIX 1: replaced repeating checkerboard pattern with intentional SVG line-chart graphic */}
+              {/* TODO: replace with real photography when available */}
+              <div className="relative bg-[#1F3E2F] rounded-sm overflow-hidden border border-white/10 shadow-2xl min-h-[360px] md:min-h-[440px] flex flex-col justify-end">
+                <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 440" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  {/* Grid lines */}
+                  <line x1="0" y1="380" x2="400" y2="380" stroke="#C2C785" strokeWidth="0.5" opacity="0.12"/>
+                  <line x1="0" y1="305" x2="400" y2="305" stroke="#C2C785" strokeWidth="0.5" opacity="0.12"/>
+                  <line x1="0" y1="230" x2="400" y2="230" stroke="#C2C785" strokeWidth="0.5" opacity="0.12"/>
+                  <line x1="0" y1="155" x2="400" y2="155" stroke="#C2C785" strokeWidth="0.5" opacity="0.12"/>
+                  <line x1="0" y1="80" x2="400" y2="80" stroke="#C2C785" strokeWidth="0.5" opacity="0.12"/>
+                  {/* Primary trend line */}
+                  <path d="M 30 360 L 100 310 L 170 328 L 240 250 L 300 195 L 360 130 L 400 100" stroke="#C2C785" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.22"/>
+                  {/* Secondary shadow line */}
+                  <path d="M 30 390 L 100 350 L 170 365 L 240 295 L 300 240 L 360 178 L 400 150" stroke="#C2C785" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.1"/>
+                  {/* Data points */}
+                  <circle cx="240" cy="250" r="4" fill="none" stroke="#C2C785" strokeWidth="1.5" opacity="0.35"/>
+                  <circle cx="300" cy="195" r="4" fill="none" stroke="#C2C785" strokeWidth="1.5" opacity="0.35"/>
+                  <circle cx="360" cy="130" r="5" fill="#C2C785" opacity="0.28"/>
+                </svg>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1F3E2F]/95 via-[#1F3E2F]/40 to-transparent" />
+                <div className="relative z-10 p-8 md:p-10">
                   <div className="p-6 bg-white/5 backdrop-blur-md border border-white/10 border-l-2 border-l-[#C2C785] rounded-sm">
                     <p className="text-slate-300 italic">"Precision is the foundation of financial clarity."</p>
-                    <p className="text-sm font-semibold mt-2">— The EMAS Commitment</p>
+                    <p className="text-sm font-semibold mt-2 text-[#D8DED2]">— The EMAS Commitment</p>
                   </div>
                 </div>
               </div>
@@ -210,7 +202,8 @@ export const EmasWebsite = () => {
                 <p className="text-[#0F1720] text-lg leading-relaxed mb-6">
                   At EMAS, we understand that accounting is more than just numbers on a balance sheet. It's about providing the clarity you need to move forward with confidence.
                 </p>
-                <p className="text-slate-500 leading-relaxed mb-8">
+                {/* FIX 3: raised from text-slate-500 to text-[#4A5A50] — matches weight of first paragraph */}
+                <p className="text-[#4A5A50] leading-relaxed mb-8">
                   Whether you are an individual navigating personal tax seasons or a growing business in Vaughan seeking strategic financial coordination, our approach remains the same: personal, dependable, and meticulously detailed.
                 </p>
                 <button onClick={() => setCurrentPage('about')} className="group inline-flex items-center text-[#3B6B52] font-semibold hover:gap-3 gap-2 transition-all">
@@ -250,9 +243,7 @@ export const EmasWebsite = () => {
             <Button variant="secondary" onClick={() => setCurrentPage('services')} className="hidden md:flex">View All Services</Button>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {SERVICES.map((service, idx) => <motion.div key={idx} whileHover={{
-            y: -5
-          }} className="bg-white p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all group">
+            {SERVICES.map((service, idx) => <motion.div key={idx} whileHover={{ y: -5 }} className="bg-white p-8 border border-slate-200 shadow-sm hover:shadow-md transition-all group">
                 <div className="w-14 h-14 bg-[#3B6B52]/5 flex items-center justify-center text-[#3B6B52] mb-6 group-hover:bg-[#3B6B52] group-hover:text-white transition-colors">
                   {service.icon}
                 </div>
@@ -270,7 +261,6 @@ export const EmasWebsite = () => {
       <section className="py-24 bg-white border-t border-slate-100">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
-            {/* Left: vertical list of pillars */}
             <div>
               <SectionTitle subtitle="Why EMAS">What our clients count on</SectionTitle>
               <ul className="space-y-8">
@@ -295,7 +285,6 @@ export const EmasWebsite = () => {
                   </li>)}
               </ul>
             </div>
-            {/* Right: pull-quote */}
             <div className="bg-[#1F3E2F] text-white p-12 rounded-sm relative">
               <div className="absolute top-8 left-8 text-[#C2C785] text-6xl leading-none font-serif opacity-40 select-none">"</div>
               <blockquote className="relative z-10 text-lg leading-relaxed text-slate-200 italic mb-8">
@@ -323,16 +312,7 @@ export const EmasWebsite = () => {
                     : <Plus size={20} />}
                 </button>
                 <AnimatePresence>
-                  {activeFaq === idx && <motion.div initial={{
-                height: 0,
-                opacity: 0
-              }} animate={{
-                height: 'auto',
-                opacity: 1
-              }} exit={{
-                height: 0,
-                opacity: 0
-              }} className="overflow-hidden">
+                  {activeFaq === idx && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                       <p className="text-slate-500 py-2 leading-relaxed">{faq.answer}</p>
                     </motion.div>}
                 </AnimatePresence>
@@ -358,9 +338,11 @@ export const EmasWebsite = () => {
         </div>
       </section>
     </>;
+
   const renderServices = () => <section className="pt-32 pb-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mb-20">
+        {/* FIX 6: tightened intro-to-cards gap from mb-20 to mb-10 */}
+        <div className="max-w-3xl mb-10">
           <SectionTitle subtitle="Our Capabilities">Accounting services built around clarity, compliance, and growth</SectionTitle>
           <p className="text-slate-500 text-lg leading-relaxed">
             Whether you need personal tax support, business accounting, bookkeeping, or financial guidance, EMAS offers practical services designed to keep you organized and confident.
@@ -383,16 +365,18 @@ export const EmasWebsite = () => {
         </div>
       </div>
     </section>;
+
   const renderAbout = () => <section className="pt-32 pb-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mb-24">
+        <div className="max-w-4xl mb-16">
           <SectionTitle subtitle="About EMAS">Trusted accounting support built on relationships, detail, and experience</SectionTitle>
           <p className="text-slate-500 text-xl leading-relaxed">
             EMAS Management Accountants serves clients who value clarity, dependability, and practical financial guidance. We focus on building long-term relationships and helping clients make informed decisions with confidence.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 mb-32 items-center">
+        {/* FIX 7: reduced mb-32→mb-16 and items-center→items-start so stat card doesn't stretch */}
+        <div className="grid md:grid-cols-2 gap-16 mb-16 items-start">
           <div>
             <h3 className="text-3xl font-bold mb-8">Our Story</h3>
             <div className="space-y-6 text-slate-600 leading-relaxed">
@@ -407,19 +391,31 @@ export const EmasWebsite = () => {
               </p>
             </div>
           </div>
-          <div className="bg-[#F5F6F0] aspect-square relative border border-slate-100 overflow-hidden">
-            {/* TODO: replace with real photography */}
-            <div className="absolute inset-0" style={{ backgroundImage: BRAND_PATTERN_ABOUT, backgroundSize: '60px 60px' }} />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1F3E2F]/80 to-transparent" />
-            <div className="relative z-10 p-12 h-full flex flex-col justify-end text-white">
-              <div className="text-5xl font-bold mb-2">15+</div>
-              <p className="text-slate-300">Years of dedicated service in Ontario</p>
+          {/* FIX 1: replaced aspect-square + repeating pattern with compact content card */}
+          {/* TODO: replace with real photography when available */}
+          <div className="bg-[#1F3E2F] border border-[#2A4A38] overflow-hidden p-10">
+            <div className="text-8xl font-bold text-[#C2C785] mb-3 leading-none">15+</div>
+            <p className="text-slate-300 text-lg mb-6">Years of dedicated service in Ontario</p>
+            <div className="pt-6 border-t border-white/10 space-y-3">
+              <div className="flex items-center gap-2 text-slate-400 text-sm">
+                <CheckCircle2 size={14} className="text-[#C2C785] shrink-0" />
+                <span>Personal &amp; corporate accounting</span>
+              </div>
+              <div className="flex items-center gap-2 text-slate-400 text-sm">
+                <CheckCircle2 size={14} className="text-[#C2C785] shrink-0" />
+                <span>Trusted by Vaughan families and businesses</span>
+              </div>
+              <div className="flex items-center gap-2 text-slate-400 text-sm">
+                <CheckCircle2 size={14} className="text-[#C2C785] shrink-0" />
+                <span>CRA compliance and estate support</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mb-32">
-          <h3 className="text-3xl font-bold mb-12 text-center">What sets EMAS apart</h3>
+        {/* FIX 7: reduced mb-32→mb-16 and removed text-center to match left-aligned page convention */}
+        <div className="mb-16">
+          <h3 className="text-3xl font-bold mb-10">What sets EMAS apart</h3>
           <div className="grid md:grid-cols-4 gap-8">
             {[{
             title: "Personal Service",
@@ -450,6 +446,7 @@ export const EmasWebsite = () => {
         </div>
       </div>
     </section>;
+
   const renderFAQ = () => <section className="pt-32 pb-24 bg-white">
       <div className="container mx-auto px-6 max-w-4xl">
         <div className="text-center mb-16">
@@ -457,25 +454,18 @@ export const EmasWebsite = () => {
           <p className="text-slate-500 max-w-xl mx-auto">Find answers to common questions about tax deadlines, CRA compliance, and our professional accounting services.</p>
         </div>
 
+        {/* FIX 3: row bg raised from #F5F6F0 to #F0F1E8 for more contrast against white page */}
         <div className="space-y-6">
-          {FAQS.map((faq, idx) => <div key={idx} className="bg-[#F5F6F0] rounded-sm overflow-hidden">
+          {FAQS.map((faq, idx) => <div key={idx} className="bg-[#F0F1E8] rounded-sm overflow-hidden">
               <button onClick={() => setActiveFaq(activeFaq === idx ? null : idx)} className="w-full flex justify-between items-center text-left p-6 transition-colors">
                 <span className="font-bold text-lg md:text-xl text-[#0F1720]">{faq.question}</span>
                 <div className={cn("transition-transform duration-200", activeFaq === idx ? "rotate-180" : "")}>
-                  <ChevronDown size={24} className={activeFaq === idx ? "text-[#C2C785]" : "text-slate-400"} />
+                  {/* FIX 3: chevron darkened from slate-400 to slate-600 for clarity against #F0F1E8 */}
+                  <ChevronDown size={24} className={activeFaq === idx ? "text-[#C2C785]" : "text-slate-600"} />
                 </div>
               </button>
               <AnimatePresence>
-                {activeFaq === idx && <motion.div initial={{
-              height: 0,
-              opacity: 0
-            }} animate={{
-              height: 'auto',
-              opacity: 1
-            }} exit={{
-              height: 0,
-              opacity: 0
-            }}>
+                {activeFaq === idx && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                     <div className="px-6 pb-8 text-slate-600 leading-relaxed border-t border-slate-200 pt-4 mt-2 mx-6">
                       {faq.answer}
                     </div>
@@ -491,6 +481,7 @@ export const EmasWebsite = () => {
         </div>
       </div>
     </section>;
+
   const renderContact = () => <section className="pt-32 pb-24 bg-white">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mb-16">
@@ -498,7 +489,8 @@ export const EmasWebsite = () => {
           <p className="text-slate-500 text-lg">Whether you are ready to book a consultation or simply have a question, EMAS is here to help. Our firm is dedicated to prompt, professional responses.</p>
         </div>
 
-        <div className="grid md:grid-cols-5 gap-16">
+        {/* FIX 5: map moved to full-width strip below; mb-12 added to grid so map has breathing room */}
+        <div className="grid md:grid-cols-5 gap-16 mb-12">
           <div className="md:col-span-2">
             <div className="space-y-10">
               <div className="flex gap-6">
@@ -546,20 +538,6 @@ export const EmasWebsite = () => {
               <p className="text-sm font-medium text-slate-500">Response Guarantee</p>
               <p className="text-slate-700 mt-2 italic">"We aim to respond to all inquiries within one business day. Your financial clarity is our priority."</p>
             </div>
-
-            {/* Map — Vaughan, Ontario */}
-            <div className="mt-10 overflow-hidden rounded-sm border border-slate-200 shadow-sm">
-              <iframe
-                title="EMAS Office Location — Vaughan, Ontario"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46075.87268822946!2d-79.56200715!3d43.83711985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2a1d7eba3b8b%3A0x4ba77c25e8a19c1!2sVaughan%2C%20ON!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
-                width="100%"
-                height="220"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
           </div>
 
           <div className="md:col-span-3">
@@ -588,6 +566,20 @@ export const EmasWebsite = () => {
             </div>
           </div>
         </div>
+
+        {/* FIX 4 + FIX 5: map as full-width strip, height raised to 320px so map content dominates chrome */}
+        <div className="overflow-hidden rounded-sm border border-slate-200 shadow-sm">
+          <iframe
+            title="EMAS Office Location — Vaughan, Ontario"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d46075.87268822946!2d-79.56200715!3d43.83711985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2a1d7eba3b8b%3A0x4ba77c25e8a19c1!2sVaughan%2C%20ON!5e0!3m2!1sen!2sca!4v1700000000000!5m2!1sen!2sca"
+            width="100%"
+            height="320"
+            style={{ border: 0, display: 'block' }}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
       </div>
     </section>;
 
@@ -605,14 +597,20 @@ export const EmasWebsite = () => {
           </div>
 
           <nav className="hidden md:flex items-center gap-10">
-            {NAV_LINKS.map(link => <button key={link.page} onClick={() => setCurrentPage(link.page)} className={cn("text-sm font-semibold uppercase tracking-wider transition-colors", currentPage === link.page ? "text-[#3B6B52]" : "text-white/80 hover:text-white")}>
+            {/* FIX 2: active state changed from text-[#3B6B52] (invisible on dark green) to text-[#C2C785] with underline */}
+            {NAV_LINKS.map(link => <button key={link.page} onClick={() => setCurrentPage(link.page)} className={cn(
+                "text-sm font-semibold uppercase tracking-wider transition-colors pb-0.5",
+                currentPage === link.page
+                  ? "text-[#C2C785] border-b border-[#C2C785]"
+                  : "text-white/80 hover:text-white"
+              )}>
                 {link.label}
               </button>)}
           </nav>
 
           <div className="hidden md:flex items-center gap-8">
             {/* MANUAL TODO: replace (905) 555-0123 with real phone number */}
-            <a href="tel:905-555-0123" className="text-white font-bold flex items-center gap-2 hover:text-[#3B6B52] transition-colors">
+            <a href="tel:905-555-0123" className="text-white font-bold flex items-center gap-2 hover:text-[#C2C785] transition-colors">
               <Phone size={18} /> (905) 555-0123
             </a>
             <Button className="py-2.5 px-5" onClick={() => setCurrentPage('contact')}>Book Consultation</Button>
@@ -626,16 +624,7 @@ export const EmasWebsite = () => {
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
-        {isMenuOpen && <motion.div initial={{
-        opacity: 0,
-        y: -20
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} exit={{
-        opacity: 0,
-        y: -20
-      }} className="fixed inset-0 z-[60] bg-[#1F3E2F] p-8">
+        {isMenuOpen && <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="fixed inset-0 z-[60] bg-[#1F3E2F] p-8">
             <div className="flex justify-between items-center mb-12">
               <div className="flex items-center gap-3">
                 <img src="/emas_logo.png" alt="EMAS logo" className="h-8 w-auto" />
@@ -646,10 +635,11 @@ export const EmasWebsite = () => {
               </button>
             </div>
             <nav className="flex flex-col gap-8">
+              {/* FIX 2: mobile active state also updated to text-[#C2C785] */}
               {NAV_LINKS.map(link => <button key={link.page} onClick={() => {
             setCurrentPage(link.page);
             setIsMenuOpen(false);
-          }} className={cn("text-2xl font-bold transition-colors text-left", currentPage === link.page ? "text-[#3B6B52]" : "text-white")}>
+          }} className={cn("text-2xl font-bold transition-colors text-left", currentPage === link.page ? "text-[#C2C785]" : "text-white")}>
                   {link.label}
                 </button>)}
             </nav>
@@ -676,6 +666,7 @@ export const EmasWebsite = () => {
       </main>
 
       {/* Footer */}
+      {/* FIX 3: column headers raised to text-[#C2C785]; copyright row raised to text-slate-300 */}
       <footer className="bg-[#1F3E2F] text-white pt-20 pb-10 border-t border-white/5">
         <div className="container mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-12 mb-16">
@@ -694,7 +685,7 @@ export const EmasWebsite = () => {
             </div>
 
             <div>
-              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#3B6B52]">Navigation</h5>
+              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#C2C785]">Navigation</h5>
               <ul className="space-y-4">
                 {NAV_LINKS.map(link => <li key={link.page}>
                     <button onClick={() => setCurrentPage(link.page)} className="text-slate-400 text-sm hover:text-white transition-colors">
@@ -705,7 +696,7 @@ export const EmasWebsite = () => {
             </div>
 
             <div>
-              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#3B6B52]">Services</h5>
+              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#C2C785]">Services</h5>
               <ul className="space-y-4">
                 {SERVICES.slice(0, 5).map((service, idx) => <li key={idx}>
                     <button onClick={() => setCurrentPage('services')} className="text-slate-400 text-sm hover:text-white transition-colors text-left">
@@ -716,7 +707,7 @@ export const EmasWebsite = () => {
             </div>
 
             <div>
-              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#3B6B52]">Contact</h5>
+              <h5 className="font-bold mb-6 uppercase tracking-wider text-xs text-[#C2C785]">Contact</h5>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-slate-400 text-sm">
                   <MapPin size={16} className="shrink-0 mt-1" />
@@ -737,10 +728,10 @@ export const EmasWebsite = () => {
           </div>
 
           <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p className="text-slate-500 text-xs">
+            <p className="text-slate-300 text-xs">
               © {new Date().getFullYear()} EMAS Management Accountants Inc. All Rights Reserved.
             </p>
-            <div className="flex gap-8 text-slate-500 text-xs uppercase tracking-widest font-semibold">
+            <div className="flex gap-8 text-slate-300 text-xs uppercase tracking-widest font-semibold">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
             </div>
