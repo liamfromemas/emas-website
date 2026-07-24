@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
 @plugin "tailwindcss-animate";
@@ -61,7 +61,7 @@ body {
 
 :root {
   --radius: 0.625rem;
-  --font-heading: 'Fraunces', serif;
+  --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --background: oklch(0.9812 0.0034 247.8000);
   --foreground: oklch(0.145 0 0);
